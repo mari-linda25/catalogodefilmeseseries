@@ -1,0 +1,242 @@
+/* Reset básico e configurações globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    line-height: 1.6;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+}
+
+.logo span {
+    color: #e11d48;
+}
+
+.cabecalho nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.cabecalho nav a {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.cabecalho nav a:hover {
+    color: #e11d48;
+}
+
+/* Banner Principal */
+.banner {
+    background: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.6)),
+                url('https://placehold.co/1920x600/090d16/1e293b?text=Universo+das+Series') center/cover no-repeat;
+    padding: 90px 8%;
+    border-bottom: 1px solid #1e293b;
+}
+
+.banner-conteudo {
+    max-width: 600px;
+}
+
+.banner h1 {
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    color: #94a3b8;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.btn-principal {
+    display: inline-block;
+    background-color: #e11d48;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-principal:hover {
+    background-color: #be123c;
+    transform: translateY(-2px);
+}
+
+/* Container e Grid do Catálogo */
+.container {
+    padding: 60px 8%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.titulo-secao {
+    font-size: 1.8rem;
+    margin-bottom: 35px;
+    border-left: 4px solid #e11d48;
+    padding-left: 15px;
+}
+
+.grid-series {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+/* Cards das Séries */
+.card-serie {
+    background-color: #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-serie:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(225, 29, 72, 0.2);
+}
+
+.card-imagem {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+}
+
+.card-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card-serie:hover .card-imagem img {
+    transform: scale(1.05);
+}
+
+.badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid #334155;
+    z-index: 2;
+}
+
+.card-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+}
+
+.genero {
+    color: #94a3b8;
+}
+
+.nota {
+    color: #fbbf24;
+    font-weight: 700;
+}
+
+.card-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.card-info p {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.btn-assistir {
+    width: 100%;
+    padding: 10px;
+    background-color: transparent;
+    color: #e11d48;
+    border: 1px solid #e11d48;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-assistir:hover {
+    background-color: #e11d48;
+    color: #fff;
+}
+
+/* Rodapé */
+.rodape {
+    text-align: center;
+    padding: 25px;
+    background-color: #090d16;
+    color: #64748b;
+    font-size: 0.9rem;
+    border-top: 1px solid #1e293b;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 600px) {
+    .banner h1 {
+        font-size: 2rem;
+    }
+    .cabecalho {
+        padding: 15px 5%;
+    }
+    .container {
+        padding: 40px 5%;
+    }
+}
